@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مدیریت واحد فنی و تأسیسات</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B3A6B">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--nv:#0B3A6B;--bl:#1565C0;--bg:#E7EDF4;--sf:#fff;--tx:#12263A;--mu:#52667A;--ln:#C9D4DF;--ok:#1E8E3E;--wr:#9A5B00;--bd:#B3261E;--okb:#E3F4E8;--wrb:#FFF1D6;--bdb:#FCE4E2}
+html{color-scheme:light}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.7 Vazirmatn,Tahoma,sans-serif;padding-bottom:env(safe-area-inset-bottom,0)}
+.top{background:linear-gradient(100deg,#082B52,#0F5AA6);color:#fff;padding:calc(10px + env(safe-area-inset-top,0)) 16px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}.brand b{display:block;font:600 14px/1.3 Arial,sans-serif}.brand span{font:400 13px/1.3 Arial,sans-serif;color:#C7DAF0}
+.who{display:flex;align-items:center;gap:10px;font-size:13px;flex-wrap:wrap}.who span{color:#C7DAF0}
+.who .sm{color:#fff;border-color:#7FA6D3}
+.rb{display:flex;overflow-x:auto;gap:2px;background:#D5E0EC;padding:8px 8px 0;border-bottom:1px solid var(--ln)}
+.tb{flex:none;min-width:92px;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--nv);font:600 13px/1.4 Vazirmatn,Tahoma,sans-serif;padding:8px 10px;border-radius:10px 10px 0 0;cursor:pointer}
+.tb svg{color:var(--bl)}.tb[aria-selected=true]{background:var(--bg);box-shadow:0 -2px 0 var(--bl) inset}
+main{max-width:980px;margin:0 auto;padding:12px 14px 60px}
+.home{display:grid;grid-template-columns:270px 1fr;gap:14px}
+.info{background:var(--sf);border:1px solid var(--ln);border-radius:10px;overflow:hidden;align-self:start}
+.ih{background:var(--nv);color:#fff;font-weight:800;padding:10px 14px}
+.info dl{margin:0;padding:6px 14px}.info dl div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #EAF0F6;font-size:14px}
+.info dt{color:var(--mu)}.info dd{margin:0;font-weight:600}
+.slogan{padding:12px 14px;color:var(--bl);font-weight:800;font-style:italic;line-height:1.9}
+.hero{border-radius:10px;padding:28px 24px;color:#fff;min-height:290px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(to left,rgba(11,58,107,.97) 45%,rgba(11,58,107,.4)),url(banner.jpg) center/cover,linear-gradient(135deg,#0B3A6B,#1565C0)}
+.hero h2{margin:0;font-size:28px;font-weight:800;line-height:1.5}
+.hero hr{border:0;border-top:1px solid #9FC0E6;margin:12px 0;width:100%}
+.hero p{margin:0 0 18px;color:#DCE9F7}
+.bd{display:flex;gap:14px;flex-wrap:wrap}.bd div{width:84px;text-align:center;font-size:13px;line-height:1.5}
+.bd i{display:flex;width:56px;height:56px;margin:0 auto 4px;border:2px solid #7FA6D3;border-radius:50%;align-items:center;justify-content:center;background:rgba(255,255,255,.08)}
+@media(max-width:760px){.home{grid-template-columns:1fr}.hero{order:-1;min-height:0;padding:20px 16px}.hero h2{font-size:22px}}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;margin:10px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mu{color:var(--mu);font-size:13px}
+.tag{font-size:12px;font-weight:600;padding:1px 9px;border-radius:20px;background:var(--okb);color:var(--ok)}
+.tag.w{background:var(--wrb);color:var(--wr)}.tag.b{background:var(--bdb);color:var(--bd)}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 2px}
+input,select,textarea{width:100%;font:400 15px Vazirmatn,Tahoma,sans-serif;background:#F6F9FC;color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:9px 10px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--bl);outline-offset:1px}
+.btn{width:100%;margin-top:14px;background:var(--bl);color:#fff;border:0;border-radius:8px;padding:11px;font:600 15px Vazirmatn,Tahoma,sans-serif;cursor:pointer}
+.btn:disabled{opacity:.6}
+.sm{background:none;border:1px solid var(--ln);color:var(--mu);border-radius:6px;font:400 12px Vazirmatn,Tahoma,sans-serif;padding:2px 9px;cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.empty{text-align:center;color:var(--mu);padding:26px 8px}
+.alert{border-color:#E2A93B;background:var(--wrb)}
+.chip{display:inline-block;margin-top:6px;font-size:13px;padding:2px 10px;border-radius:6px;background:var(--okb);color:var(--ok)}
+.sb{position:fixed;bottom:0;inset-inline:0;background:#D5E0EC;border-top:1px solid var(--ln);padding:5px 14px calc(5px + env(safe-area-inset-bottom,0));display:flex;justify-content:space-between;font-size:12.5px;color:var(--tx)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ok);margin-inline-end:6px}.dot.w{background:#E2A93B}
+#st{position:fixed;bottom:44px;inset-inline:14px;margin:auto;max-width:320px;text-align:center;background:var(--tx);color:#fff;border-radius:8px;padding:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#st.on{opacity:1}
+.login{max-width:380px;margin:40px auto;padding:0 14px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="st" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+var db=supabase.createClient("https://pexlhroifaceugillhke.supabase.co","sb_publishable_3ObKJr0LSSJagiNR8PKXOQ_nsOoq6ft");
+var U=null,ME=null,EQ=[],tab="home",pend=null;
+var ACT={repair:"تعمیر",replace:"تعویض",pm:"PM",inspection:"بازدید",other:"سایر"};
+var P={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>',new:'<path d="M9 4h6v3H9zM7 5H5v16h14V5h-2M8.5 14l2.5 2.5 4.5-5"/>',list:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>',eq:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',pm:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3"/>',sh:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/>',bar:'<path d="M5 20V12M11 20V6M17 20V10"/>',clk:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',hrt:'<path d="M12 21s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 11c0 5.5-7 10-7 10z"/>'};
+function ic(k,s){s=s||30;return'<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+P[k]+'</svg>'}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(m){var t=$("st");t.textContent=m;t.className="on";setTimeout(function(){t.className=""},2600)}
+function fdt(d){return new Date(d).toLocaleString("fa-IR",{dateStyle:"medium",timeStyle:"short"})}
+function fd(d){return new Date(d+"T00:00:00").toLocaleDateString("fa-IR")}
+function nf(n){return Number(n).toLocaleString("fa-IR")}
+function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function lbl(e){return e.name+" — "+e.code}
+function isAdmin(){return ME&&ME.role==="admin"}
+
+function loginView(){
+ $("app").innerHTML='<div class="login"><div class="card" style="padding:20px"><div style="text-align:center;color:var(--bl)">'+ic("eq",44)+'</div><h1 style="font-size:19px;text-align:center;margin:6px 0 2px">مدیریت واحد فنی و تأسیسات</h1><div class="mu" style="text-align:center">درمانیاب دارو</div><label for="lu">نام کاربری</label><input id="lu" autocomplete="username" autocapitalize="none"><label for="lp">رمز عبور</label><input id="lp" type="password" autocomplete="current-password"><button class="btn" id="lb" onclick="login()">ورود</button></div></div>';
+ $("lp").onkeydown=function(e){if(e.key==="Enter")login()}}
+async function login(){
+ var u=$("lu").value.trim(),p=$("lp").value;
+ if(!u||!p){toast("نام کاربری و رمز را وارد کنید");return}
+ $("lb").disabled=true;
+ var r=await db.auth.signInWithPassword({email:u.indexOf("@")>0?u:u+"@nt.local",password:p});
+ $("lb").disabled=false;
+ if(r.error){toast("نام کاربری یا رمز اشتباه است");return}
+ start()}
+async function logout(){await db.auth.signOut();U=null;loginView()}
+async function start(){
+ var s=await db.auth.getUser();U=s.data&&s.data.user;
+ if(!U){loginView();return}
+ var p=await db.from("profiles").select("*").eq("id",U.id).single();
+ ME=p.data||{role:"tech",full_name:U.email};
+ await loadEq();tab="home";shell()}
+async function loadEq(){var r=await db.from("equipment").select("*").order("name");EQ=r.data||[]}
+
+function shell(){
+ var t=[["home","خانه"],["new","ثبت فعالیت روزانه"],["list","گزارش‌ها"]];
+ if(isAdmin()){t.push(["eq","مدیریت تجهیزات"]);t.push(["pm","برنامه‌ریزی و PM"])}
+ $("app").innerHTML='<header class="top"><div class="brand">'+ic("eq",38)+'<div><b>Technical Maintenance</b><span>Management System</span></div></div><div class="who"><b>'+esc(ME.full_name||"")+'</b><span>'+new Date().toLocaleDateString("fa-IR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+'</span><button class="sm" onclick="logout()">خروج</button></div></header><nav class="rb" role="tablist">'+t.map(function(x){return'<button class="tb" role="tab" aria-selected="'+(x[0]===tab)+'" onclick="go(\''+x[0]+'\')">'+ic(x[0])+x[1]+'</button>'}).join("")+'</nav><main><div id="due"></div><section id="view"></section></main><footer class="sb"><span id="cn"></span><span id="ck"></span></footer>';
+ conn();tick();due();({home:homeView,new:newView,list:listView,eq:eqView,pm:pmView})[tab]()}
+function go(t){tab=t;shell()}
+function conn(){var c=$("cn");if(c)c.innerHTML=navigator.onLine?'<i class="dot"></i>اتصال به پایگاه داده: موفق':'<i class="dot w"></i>بدون اینترنت'}
+function tick(){var c=$("ck");if(!c)return;c.textContent=new Date().toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"});setTimeout(tick,20000)}
+window.addEventListener("online",conn);window.addEventListener("offline",conn);
+
+function homeView(){
+ $("view").innerHTML='<div class="home"><aside class="info"><div class="ih">اطلاعات سیستم</div><dl><div><dt>نسخه نرم‌افزار:</dt><dd>۱.۰.۰</dd></div><div><dt>تاریخ امروز:</dt><dd>'+new Date().toLocaleDateString("fa-IR")+'</dd></div><div><dt>کاربر جاری:</dt><dd>'+esc(ME.full_name||"")+'</dd></div><div><dt>سطح دسترسی:</dt><dd>'+(isAdmin()?"مدیر":"کاربر")+'</dd></div></dl><div class="slogan">با مدیریت هوشمند،<br>عملکردی بهتر داشته باشیم…</div></aside><section class="hero"><h2>مدیریت واحد فنی و تأسیسات</h2><hr><p>نظارت، برنامه‌ریزی، ثبت و گزارش‌گیری حرفه‌ای</p><div class="bd"><div><i>'+ic("sh",30)+'</i>اطمینان بیشتر</div><div><i>'+ic("bar",30)+'</i>مدیریت بهتر</div><div><i>'+ic("clk",30)+'</i>افزایش بهره‌وری</div><div><i>'+ic("hrt",30)+'</i>خدمات پایدار</div></div></section></div>'}
+
+async function due(){
+ var r=await db.from("schedules").select("*, equipment(name,code)").lte("next_due",ymd(new Date())).order("next_due");
+ var L=r.data||[];if(!L.length){$("due").innerHTML="";return}
+ var t=ymd(new Date());
+ $("due").innerHTML='<div class="card alert"><b>برنامه‌های امروز و عقب‌افتاده</b>'+L.map(function(s){var late=s.next_due<t;return'<div class="row" style="margin-top:6px"><div>'+esc(s.title)+' <span class="tag'+(late?" b":" w")+'">'+(s.kind==="pm"?"PM":"نت")+(late?" - عقب‌افتاده":"")+'</span><div class="mu">'+esc(s.equipment?lbl(s.equipment):"")+" — "+fd(s.next_due)+'</div></div><button class="sm" onclick="done('+s.id+','+(s.interval_days||0)+')">انجام شد</button></div>'}).join("")+'</div>'}
+async function done(id,iv){
+ if(iv){var d=new Date();d.setDate(d.getDate()+iv);var r=await db.from("schedules").update({next_due:ymd(d)}).eq("id",id);if(r.error){toast("خطا در ثبت");return}}
+ else if(isAdmin()){await db.from("schedules").delete().eq("id",id)}
+ else{toast("این برنامه دوره ندارد؛ مدیر باید آن را ببندد");return}
+ toast("ثبت شد");due()}
+
+function newView(){
+ $("view").innerHTML='<div class="card"><div class="row"><span class="mu">زمان ثبت (خودکار)</span><b id="clk"></b></div><label for="r-eq">تجهیز (نام یا کد را تایپ کنید)</label><input id="r-eq" list="eql" autocomplete="off" oninput="pick()"><datalist id="eql">'+EQ.map(function(e){return'<option value="'+esc(lbl(e))+'">'}).join("")+'</datalist><div id="chip"></div><div class="two"><div><label for="r-ac">نوع کار</label><select id="r-ac" onchange="act()">'+Object.keys(ACT).map(function(k){return'<option value="'+k+'">'+ACT[k]+'</option>'}).join("")+'</select></div><div><label for="r-h">ساعت کارکرد</label><input id="r-h" type="number" min="0" inputmode="decimal"></div></div><div id="fc"><label for="r-fc">علت خرابی</label><input id="r-fc"></div><label for="r-d">شرح کار انجام‌شده</label><textarea id="r-d" rows="4"></textarea><button class="btn" id="sb" onclick="send()">ثبت گزارش</button></div>';
+ clock();act()}
+function clock(){var c=$("clk");if(!c)return;c.textContent=fdt(new Date());setTimeout(clock,20000)}
+function act(){$("fc").hidden=$("r-ac").value!=="repair"}
+function find(v){v=v.trim();return EQ.filter(function(e){return lbl(e)===v||e.code===v||e.name===v})[0]}
+function pick(){var e=find($("r-eq").value);$("chip").innerHTML=e?'<span class="chip">کد تجهیز: '+esc(e.code)+'</span>':""}
+async function send(){
+ var e=find($("r-eq").value);
+ if(!e){toast("تجهیز را از لیست انتخاب کنید");return}
+ var d=$("r-d").value.trim();if(!d){toast("شرح کار را بنویسید");return}
+ var h=$("r-h").value;$("sb").disabled=true;
+ var r=await db.from("reports").insert({equipment_id:e.id,action:$("r-ac").value,description:d,run_hours:h===""?null:+h,failure_cause:$("r-ac").value==="repair"?$("r-fc").value.trim()||null:null});
+ $("sb").disabled=false;
+ if(r.error){toast("ثبت نشد: "+r.error.message);return}
+ toast("گزارش ثبت شد");go("list")}
+
+async function listView(){
+ $("view").innerHTML='<div class="empty">در حال بارگذاری…</div>';
+ var r=await db.from("reports").select("*, equipment(name,code), profiles(full_name)").order("reported_at",{ascending:false}).limit(50);
+ if(r.error){$("view").innerHTML='<div class="empty">خطا در بارگذاری</div>';return}
+ var L=r.data;if(!L.length){$("view").innerHTML='<div class="empty">هنوز گزارشی ثبت نشده.</div>';return}
+ $("view").innerHTML=L.map(function(x){return'<div class="card"><div class="row"><b>'+esc(x.equipment?x.equipment.name:"—")+'</b><span class="tag">'+ACT[x.action]+'</span></div><div class="mu">کد '+esc(x.equipment?x.equipment.code:"")+" — "+fdt(x.reported_at)+" — "+esc(x.profiles?x.profiles.full_name:"")+(x.run_hours!=null?" — "+nf(x.run_hours)+" ساعت":"")+'</div>'+(x.failure_cause?'<div>علت خرابی: '+esc(x.failure_cause)+'</div>':"")+'<div>'+esc(x.description)+'</div></div>'}).join("")}
+
+function eqView(){
+ $("view").innerHTML='<div class="card"><b>تجهیز جدید</b><label for="e-n">نام</label><input id="e-n"><div class="two"><div><label for="e-c">کد شناسایی</label><input id="e-c"></div><div><label for="e-l">محل</label><input id="e-l"></div></div><button class="btn" onclick="addEq()">افزودن تجهیز</button></div>'+EQ.map(function(e){return'<div class="card"><b>'+esc(e.name)+'</b><div class="mu">کد '+esc(e.code)+(e.location?" — "+esc(e.location):"")+'</div></div>'}).join("")}
+async function addEq(){
+ var n=$("e-n").value.trim(),c=$("e-c").value.trim();
+ if(!n||!c){toast("نام و کد الزامی است");return}
+ var r=await db.from("equipment").insert({name:n,code:c,location:$("e-l").value.trim()||null});
+ if(r.error){toast(r.error.code==="23505"?"این کد قبلاً ثبت شده":"خطا: "+r.error.message);return}
+ await loadEq();toast("تجهیز اضافه شد");eqView()}
+async function pmView(){
+ $("view").innerHTML='<div class="card"><b>برنامه PM یا نت</b><label for="s-e">تجهیز</label><select id="s-e">'+EQ.map(function(e){return'<option value="'+e.id+'">'+esc(lbl(e))+'</option>'}).join("")+'</select><div class="two"><div><label for="s-k">نوع</label><select id="s-k"><option value="pm">PM</option><option value="nt">برنامه نت</option></select></div><div><label for="s-d">موعد بعدی</label><input id="s-d" type="date"></div></div><label for="s-t">عنوان</label><input id="s-t"><label for="s-i">تکرار هر چند روز (اختیاری)</label><input id="s-i" type="number" min="1" inputmode="numeric"><button class="btn" onclick="addSch()">افزودن برنامه</button></div><div id="sl"></div>';
+ var r=await db.from("schedules").select("*, equipment(name,code)").order("next_due");
+ $("sl").innerHTML=(r.data||[]).map(function(s){return'<div class="card"><div class="row"><div><b>'+esc(s.title)+'</b> <span class="tag">'+(s.kind==="pm"?"PM":"نت")+'</span><div class="mu">'+esc(s.equipment?lbl(s.equipment):"")+" — موعد "+fd(s.next_due)+(s.interval_days?" — هر "+nf(s.interval_days)+" روز":"")+'</div></div><button class="sm" onclick="delSch('+s.id+')">حذف</button></div></div>'}).join("")||'<div class="empty">برنامه‌ای ثبت نشده.</div>'}
+async function delSch(id){
+ if(pend!==id){pend=id;toast("برای تأیید حذف دوباره بزنید");setTimeout(function(){pend=null},3000);return}
+ pend=null;await db.from("schedules").delete().eq("id",id);toast("حذف شد");due();pmView()}
+async function addSch(){
+ var t=$("s-t").value.trim(),d=$("s-d").value;
+ if(!t||!d||!$("s-e").value){toast("عنوان، تجهیز و موعد را وارد کنید");return}
+ var i=$("s-i").value;
+ var r=await db.from("schedules").insert({equipment_id:+$("s-e").value,kind:$("s-k").value,title:t,next_due:d,interval_days:i?+i:null});
+ if(r.error){toast("خطا: "+r.error.message);return}
+ toast("برنامه اضافه شد");due();pmView()}
+
+db.auth.getSession().then(function(r){if(r.data.session)start();else loginView()});
+</script>
+</body>
+</html>
