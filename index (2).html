@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>واحد فنی مهندسی درمانیاب</title>
+  <style>
+    :root {
+      --bg: #030b1a;
+      --bg-panel: rgba(4, 20, 46, 0.92);
+      --neon: #00d9ff;
+      --neon-strong: #5ceeff;
+      --neon-soft: rgba(0, 217, 255, 0.35);
+      --danger: #ff2a4b;
+      --danger-soft: rgba(255, 42, 75, 0.38);
+      --ok: #19e66b;
+      --warn: #ffd000;
+      --text: #eef9ff;
+      --muted: #9ad8f0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Tahoma, "Vazirmatn", sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, #0b3366 0%, var(--bg) 68%),
+        repeating-linear-gradient(90deg, rgba(0,217,255,0.03) 0 1px, transparent 1px 40px),
+        repeating-linear-gradient(0deg, rgba(0,217,255,0.03) 0 1px, transparent 1px 40px);
+      color: var(--text);
+      padding: 10px;
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1.5px solid var(--neon);
+      box-shadow: 0 0 16px var(--neon-soft), inset 0 0 10px rgba(0,217,255,0.18);
+      border-radius: 10px;
+      padding: 8px 12px;
+      background: var(--bg-panel);
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-exit {
+      background: linear-gradient(180deg, rgba(255, 42, 75, 0.32), rgba(120, 10, 28, 0.55));
+      color: #ffe3e8;
+      border: 1.5px solid var(--danger);
+      box-shadow: 0 0 12px var(--danger-soft);
+      border-radius: 8px;
+      padding: 6px 11px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-exit svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 0.92rem;
+      line-height: 1.25;
+      text-shadow: 0 0 8px var(--neon-soft);
+    }
+
+    .telemetry {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--neon-strong);
+      width: 100%;
+      justify-content: space-between;
+      border-top: 1px solid rgba(0, 217, 255, 0.22);
+      padding-top: 6px;
+    }
+
+    .hex-section {
+      margin: 16px 0 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      align-items: center;
+    }
+
+    .hex-card {
+      border: 1.5px solid var(--neon);
+      box-shadow: 0 0 12px rgba(0, 217, 255, 0.22), inset 0 0 14px rgba(0, 217, 255, 0.2);
+      border-radius: 14px;
+      padding: 12px 6px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(8, 43, 92, 0.85), rgba(3, 18, 42, 0.95));
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .hex-card:active {
+      transform: scale(0.97);
+    }
+
+    .hex-card svg {
+      width: 52px;
+      height: 52px;
+      stroke: var(--neon-strong);
+      fill: none;
+      margin: 0 auto 6px;
+      display: block;
+      filter: drop-shadow(0 0 6px rgba(0, 217, 255, 0.55));
+    }
+
+    .hex-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .hex-center {
+      grid-column: 1 / -1;
+      border: 2px solid var(--neon-strong);
+      box-shadow: 0 0 20px var(--neon-soft), inset 0 0 18px rgba(0, 217, 255, 0.25);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(220, 246, 255, 0.96), rgba(145, 218, 250, 0.92));
+      color: #06254d;
+    }
+
+    .hex-center .logo-main {
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: 1px;
+      line-height: 1.05;
+    }
+
+    .hex-center .logo-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .panel {
+      border: 1.5px solid var(--neon);
+      box-shadow: 0 0 12px rgba(0, 217, 255, 0.2);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: var(--bg-panel);
+    }
+
+    .panel-title {
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      color: var(--neon-strong);
+    }
+
+    .month-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .month-btn {
+      background: rgba(0, 217, 255, 0.14);
+      color: var(--text);
+      border: 1px solid var(--neon);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      text-align: center;
+    }
+
+    .cal-head {
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+
+    .cal-day {
+      border: 1px solid rgba(0, 217, 255, 0.65);
+      border-radius: 7px;
+      padding: 7px 2px;
+      font-size: 0.82rem;
+      background: rgba(7, 36, 78, 0.8);
+      position: relative;
+    }
+
+    .cal-day.active {
+      border-color: #ffffff;
+      box-shadow: 0 0 12px var(--neon-strong);
+      background: rgba(0, 170, 225, 0.45);
+      font-weight: 700;
+    }
+
+    .cal-day.dot::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--warn);
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .range-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .range-btn {
+      background: rgba(5, 29, 64, 0.85);
+      color: var(--muted);
+      border: 1px solid rgba(0, 217, 255, 0.55);
+      border-radius: 8px;
+      padding: 6px 4px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .range-btn.active {
+      color: #ffffff;
+      border-color: #ffffff;
+      box-shadow: 0 0 10px var(--neon);
+      background: rgba(0, 160, 220, 0.45);
+      font-weight: 700;
+    }
+
+    .chart-box svg {
+      width: 100%;
+      height: 130px;
+      display: block;
+    }
+
+    .alert-panel {
+      border-color: var(--danger);
+      box-shadow: 0 0 16px var(--danger-soft), inset 0 0 12px rgba(255, 42, 75, 0.2);
+    }
+
+    .alert-header {
+      background: linear-gradient(90deg, rgba(160, 10, 32, 0.2), rgba(255, 42, 75, 0.7), rgba(160, 10, 32, 0.2));
+      border: 1px solid var(--danger);
+      border-radius: 8px;
+      padding: 7px 10px;
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .alert-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .btn-detail {
+      background: rgba(0, 217, 255, 0.14);
+      color: var(--text);
+      border: 1px solid var(--neon);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .pm-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-around;
+      gap: 12px;
+    }
+
+    .pm-ring {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 8px solid var(--ok);
+      box-shadow: 0 0 16px rgba(25, 230, 107, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .pm-legend div {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      margin: 5px 0;
+    }
+
+    .dot-box {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(4, 24, 54, 0.96);
+      border: 1px solid var(--neon);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      display: none;
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <button class="btn-exit" type="button" onclick="showToast('خروج از حساب کاربری ثبت شد.')">
+          <svg viewBox="0 0 24 24" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>خروج</span>
+        </button>
+        <div class="brand">واحد فنی مهندسی درمانیاب</div>
+      </div>
+
+      <div class="telemetry">
+        <span id="jalali-date">سه‌شنبه ۵ دی ۱۴۰۵</span>
+        <span id="live-clock">--:--</span>
+        <span>۲۴.۵°C</span>
+        <span>۵۸%</span>
+      </div>
+    </header>
+
+    <section class="hex-section" aria-label="منوی اصلی واحد فنی">
+      <div class="hex-card" onclick="showToast('پروژه‌های فنی')">
+        <svg viewBox="0 0 24 24" stroke-width="1.8">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+        </svg>
+        <div class="hex-title">پروژه‌های فنی</div>
+      </div>
+
+      <div class="hex-card" onclick="showToast('ثبت فعالیت روزانه')">
+        <svg viewBox="0 0 24 24" stroke-width="1.8">
+          <path d="M9 11l3 3L22 4"/>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+        </svg>
+        <div class="hex-title">ثبت فعالیت روزانه</div>
+      </div>
+
+      <div class="hex-card" onclick="showToast('برنامه‌های PM')">
+        <svg viewBox="0 0 24 24" stroke-width="1.8">
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <path d="M16 2v4M8 2v4M3 10h18"/>
+        </svg>
+        <div class="hex-title">برنامه‌های PM</div>
+      </div>
+
+      <div class="hex-card" onclick="showToast('خدمات پیمانکار')">
+        <svg viewBox="0 0 24 24" stroke-width="1.8">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+        </svg>
+        <div class="hex-title">خدمات پیمانکار</div>
+      </div>
+
+      <div class="hex-center">
+        <div class="logo-main">DARMAN YAB</div>
+        <div class="logo-sub">Darman Yab Group</div>
+      </div>
+
+      <div class="hex-card" onclick="showToast('آموزش')">
+        <svg viewBox="0 0 24 24" stroke-width="1.8">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+        <div class="hex-title">آموزش</div>
+      </div>
+
+      <div class="hex-card" onclick="showToast('شناسه و SOP تجهیزات')">
+        <svg viewBox="0 0 24 24" stroke-width="1.8">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+        </svg>
+        <div class="hex-title">شناسه و SOP تجهیزات</div>
+      </div>
+
+      <div class="hex-card" onclick="showToast('گزارش کار')">
+        <svg viewBox="0 0 24 24" stroke-width="1.8">
+          <path d="M3 3v18h18"/>
+          <path d="m19 9-5 5-4-4-3 3"/>
+        </svg>
+        <div class="hex-title">گزارش کار</div>
+      </div>
+
+      <div class="hex-card" onclick="showToast('عملکرد واحد فنی')">
+        <svg viewBox="0 0 24 24" stroke-width="1.8">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v5l3 3"/>
+        </svg>
+        <div class="hex-title">عملکرد واحد فنی</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">تقویم برنامه‌ها</div>
+      <div class="month-bar">
+        <button class="month-btn" type="button" onclick="showToast('ماه قبل')">ماه قبل</button>
+        <strong>دی ۱۴۰۵</strong>
+        <button class="month-btn" type="button" onclick="showToast('ماه بعد')">ماه بعد</button>
+      </div>
+      <div class="cal-grid" id="calendar-grid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">نمودار کارکرد واحد فنی</div>
+      <div class="range-tabs">
+        <button class="range-btn active" type="button" onclick="setRange(this, 'هفتگی')">هفتگی</button>
+        <button class="range-btn" type="button" onclick="setRange(this, 'ماهانه')">ماهانه</button>
+        <button class="range-btn" type="button" onclick="setRange(this, '۳ ماهه')">۳ ماهه</button>
+        <button class="range-btn" type="button" onclick="setRange(this, 'یک‌ساله')">یک‌ساله</button>
+      </div>
+      <div class="chart-box">
+        <svg viewBox="0 0 360 120">
+          <line x1="20" y1="95" x2="340" y2="95" stroke="rgba(0,217,255,0.4)" stroke-width="1.5"/>
+          <line x1="20" y1="65" x2="340" y2="65" stroke="rgba(0,217,255,0.2)" stroke-dasharray="4 4"/>
+          <line x1="20" y1="35" x2="340" y2="35" stroke="rgba(0,217,255,0.2)" stroke-dasharray="4 4"/>
+          <polyline id="chart-line" fill="none" stroke="#5ceeff" stroke-width="3" points="30,85 110,72 190,55 270,64 330,40"/>
+          <text x="20" y="114" fill="#9ad8f0" font-size="11">۱۴۰۵/۰۹/۲۷</text>
+          <text x="155" y="114" fill="#9ad8f0" font-size="11">۱۴۰۵/۰۹/۳۰</text>
+          <text x="285" y="114" fill="#9ad8f0" font-size="11">۱۴۰۵/۱۰/۰۳</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="panel alert-panel">
+      <div class="alert-header">هشدارها و پیام‌ها</div>
+      <div class="alert-footer">
+        <span>هشدار فعال نیست.</span>
+        <button class="btn-detail" type="button" onclick="showToast('پیام جدیدی ثبت نشده است.')">مشاهده جزئیات</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">وضعیت برنامه‌های PM</div>
+      <div class="pm-bar">
+        <div class="pm-ring">
+          <span>100%</span>
+          <small style="font-size:0.65rem;">موفقیت PM</small>
+        </div>
+        <div class="pm-legend">
+          <div><span class="dot-box" style="background:#19e66b;"></span> انجام‌شده — ۱۰۰٪</div>
+          <div><span class="dot-box" style="background:#ffd000;"></span> تأخیر — ۰٪</div>
+          <div><span class="dot-box" style="background:#ff2a4b;"></span> لغو شده — ۰٪</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const daysFa = ["ش", "ی", "د", "س", "چ", "پ", "ج"];
+    const numsFa = ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
+    const toFa = (n) => String(n).replace(/\d/g, d => numsFa[d]);
+
+    const calGrid = document.getElementById("calendar-grid");
+    daysFa.forEach(d => {
+      const h = document.createElement("div");
+      h.className = "cal-head";
+      h.textContent = d;
+      calGrid.appendChild(h);
+    });
+
+    for (let i = 1; i <= 30; i++) {
+      const cell = document.createElement("div");
+      cell.className = "cal-day";
+      if (i === 3) cell.classList.add("active");
+      if (i === 9) cell.classList.add("dot");
+      cell.textContent = toFa(i);
+      cell.onclick = () => showToast(`برنامه روز ${toFa(i)} دی ۱۴۰۵`);
+      calGrid.appendChild(cell);
+    }
+
+    function setRange(btn, label) {
+      document.querySelectorAll(".range-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const presets = {
+        "هفتگی": "30,85 110,72 190,55 270,64 330,40",
+        "ماهانه": "30,78 110,60 190,68 270,42 330,32",
+        "۳ ماهه": "30,90 110,66 190,48 270,52 330,28",
+        "یک‌ساله": "30,82 110,58 190,44 270,35 330,22"
+      };
+      document.getElementById("chart-line").setAttribute("points", presets[label] || presets["هفتگی"]);
+      showToast(`نمایش نمودار ${label}`);
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("live-clock").textContent =
+        now.toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.style.display = "none"; }, 2400);
+    }
+  </script>
+</body>
+</html>
